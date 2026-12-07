@@ -1,13 +1,15 @@
 # fitryon
 
-Chrome extension for extracting transparent clothing cutouts from images and video frames—100% locally in your browser using [ONNX Runtime Web](https://onnxruntime.ai/) (WebGPU with WASM fallback). No backend, no accounts, no uploads.
+Browser extension for extracting transparent clothing cutouts from images and video frames—100% locally in your browser using [ONNX Runtime Web](https://onnxruntime.ai/) (WebGPU with WASM fallback). No backend, no accounts, no uploads.
+
+Works on **Chrome, Edge, Brave, Arc, Vivaldi, Opera**, and other Chromium 119+ browsers (Firefox and Safari are not supported yet).
 
 ## Install
 
 **[Download fitryon-chrome.zip (latest)](https://github.com/MathiasMagambo/fitryon/releases/latest/download/fitryon-chrome.zip)** · [All releases](https://github.com/MathiasMagambo/fitryon/releases)
 
 1. Download and unzip `fitryon-chrome.zip`.
-2. Open `chrome://extensions` and enable **Developer mode** (top right).
+2. Open your browser's extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`, etc.) and enable **Developer mode**.
 3. Click **Load unpacked** and select the unzipped `fitryon-chrome` folder.
 
 ## Features
@@ -27,7 +29,7 @@ npm ci
 npm run build
 ```
 
-Load `ext/build/chrome-mv3-prod` via **Load unpacked** in `chrome://extensions`.
+Load `ext/build/chrome-mv3-prod` via **Load unpacked** on your browser's extensions page.
 
 ## Checks
 
