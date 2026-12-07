@@ -2,20 +2,20 @@
 
 Chrome extension for extracting transparent clothing cutouts from images and video frames—100% locally in your browser using [ONNX Runtime Web](https://onnxruntime.ai/) (WebGPU with WASM fallback). No backend, no accounts, no uploads.
 
-## Features
-
-- **1-click cutouts** on images and autoplaying videos (pauses & freezes the frame while active)
-- **Multi-garment detection** (`dress`, `top`, `outerwear`, `skirt`, `trousers`, `shorts`) with pixel-accurate hover selection, copy PNG, and download
-- **Local history** saved in IndexedDB via the popup and options gallery
-- **Site-adaptive overlays** and automatic close 2s after scrolling out of view
-
-## Install (Chrome 119+)
+## Install
 
 **[Download fitryon-chrome.zip (latest)](https://github.com/MathiasMagambo/fitryon/releases/latest/download/fitryon-chrome.zip)** · [All releases](https://github.com/MathiasMagambo/fitryon/releases)
 
 1. Download and unzip `fitryon-chrome.zip`.
 2. Open `chrome://extensions` and enable **Developer mode** (top right).
 3. Click **Load unpacked** and select the unzipped `fitryon-chrome` folder.
+
+## Features
+
+- **1-click cutouts** on images and autoplaying videos (pauses & freezes the frame while active)
+- **Multi-garment detection** (`dress`, `top`, `outerwear`, `skirt`, `trousers`, `shorts`) with pixel-accurate hover selection, copy PNG, and download
+- **Local history** saved in IndexedDB via the popup and options gallery
+- **Site-adaptive overlays** and automatic close 2s after scrolling out of view
 
 ## Build from Source
 
