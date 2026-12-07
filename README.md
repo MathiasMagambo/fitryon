@@ -9,9 +9,17 @@ Chrome extension for extracting transparent clothing cutouts from images and vid
 - **Local history** saved in IndexedDB via the popup and options gallery
 - **Site-adaptive overlays** and automatic close 2s after scrolling out of view
 
-## Install & Build
+## Install (Chrome 119+)
 
-Requires Chrome 119+ and Node.js 20+.
+**[Download fitryon-chrome.zip (latest)](https://github.com/MathiasMagambo/fitryon/releases/latest/download/fitryon-chrome.zip)** · [All releases](https://github.com/MathiasMagambo/fitryon/releases)
+
+1. Download and unzip `fitryon-chrome.zip`.
+2. Open `chrome://extensions` and enable **Developer mode** (top right).
+3. Click **Load unpacked** and select the unzipped `fitryon-chrome` folder.
+
+## Build from Source
+
+Requires Node.js 20+.
 
 ```bash
 cd ext
@@ -19,7 +27,7 @@ npm ci
 npm run build
 ```
 
-Load `ext/build/chrome-mv3-prod` as an unpacked extension in `chrome://extensions` (Developer mode).
+Load `ext/build/chrome-mv3-prod` via **Load unpacked** in `chrome://extensions`.
 
 ## Checks
 
