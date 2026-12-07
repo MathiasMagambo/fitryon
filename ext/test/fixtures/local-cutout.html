@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>fitryon local cutout fixture</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #ffffff;
+        color: #1f2937;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      header {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      button {
+        width: fit-content;
+        padding: 8px 12px;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+        gap: 24px;
+        align-items: start;
+      }
+
+      section {
+        display: grid;
+        gap: 8px;
+      }
+
+      .image-frame {
+        position: relative;
+        width: 420px;
+        height: 420px;
+        overflow: hidden;
+        background: #d9dde3;
+        border: 1px solid #9ca3af;
+      }
+
+      .fixture-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .contain {
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .cover {
+        object-fit: cover;
+        object-position: 65% 40%;
+      }
+
+      .crop-frame {
+        height: 240px;
+      }
+
+      .crop-frame .fixture-image {
+        width: 540px;
+        height: 420px;
+        transform: translateX(-100px);
+      }
+
+      .stacked .fixture-image {
+        position: absolute;
+        inset: 0;
+      }
+
+      #invisible-layer {
+        opacity: 0;
+      }
+
+      #background-image {
+        background: center / cover no-repeat url("./fixture-garment-a.png");
+      }
+
+      .pinterest-card {
+        position: relative;
+        width: 220px;
+        height: 310px;
+        clip-path: inset(0 round 16px);
+        overflow: hidden;
+      }
+
+      .pinterest-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.06);
+      }
+
+      .pinterest-link {
+        position: absolute;
+        inset: 0;
+      }
+
+      .pinterest-save {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        border: 0;
+        border-radius: 999px;
+        background: #e60023;
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .badge-overlay {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: #111827;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      #blocking-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgb(255 255 255 / 95%);
+        padding: 40px;
+      }
+
+      #blocking-overlay[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Local cutout browser fixture</h1>
+      <p>The button changes the contain image through <code>src</code> and the cover image through <code>srcset</code>.</p>
+      <button id="swap-sources" type="button">Swap to fixture-garment-b.png</button>
+      <button id="show-overlay" type="button">Show blocking overlay</button>
+      <button id="add-shadow" type="button">Add dynamic shadow image</button>
+    </header>
+
+    <main>
+      <section>
+        <h2>Garment — contain</h2>
+        <div class="image-frame">
+          <img
+            id="garment-contain"
+            class="fixture-image contain"
+            src="./fixture-garment-a.png"
+            alt="Garment test image rendered with object-fit contain"
+          />
+        </div>
+      </section>
+
+      <section>
+        <h2>Garment — cover</h2>
+        <div class="image-frame">
+          <img
+            id="garment-cover"
+            class="fixture-image cover"
+            src="./fixture-garment-a.png"
+            srcset="./fixture-garment-a.png 1x"
+            alt="Garment test image rendered with object-fit cover"
+          />
+        </div>
+      </section>
+
+      <section>
+        <h2>No garment</h2>
+        <div class="image-frame">
+          <img
+            id="no-garment"
+            class="fixture-image contain"
+            src="./no-garment.png"
+            alt="No-garment image with a transparent border"
+          />
+        </div>
+      </section>
+
+      <section>
+        <h2>Oversized decoded image</h2>
+        <div class="image-frame">
+          <img
+            id="oversized"
+            class="fixture-image contain"
+            src="./oversized.svg"
+            alt="Solid image over the decoded pixel limit"
+          />
+        </div>
+      </section>
+
+      <section>
+        <h2>Clipped and translated image</h2>
+        <div class="image-frame crop-frame">
+          <img id="clipped-image" class="fixture-image cover"
+            src="./fixture-garment-a.png"
+            alt="Image clipped by an overflow container" />
+        </div>
+      </section>
+
+      <section>
+        <h2>Invisible carousel layer</h2>
+        <a class="image-frame stacked" href="#gallery" aria-label="Open garment gallery">
+          <img id="visible-layer" class="fixture-image contain"
+            src="./fixture-garment-b.png"
+            alt="Visible garment" />
+          <img id="invisible-layer" class="fixture-image contain"
+            src="./fixture-garment-a.png"
+            alt="Hidden alternate garment" />
+        </a>
+      </section>
+
+      <section>
+        <h2>Open shadow root</h2>
+        <div id="shadow-image" class="image-frame"></div>
+      </section>
+
+      <section>
+        <h2>Same-origin frame</h2>
+        <iframe id="image-frame" class="image-frame" title="Framed garment"></iframe>
+      </section>
+
+      <section>
+        <h2>Single CSS background</h2>
+        <a id="background-image" class="image-frame" href="#background" aria-label="Background garment"></a>
+      </section>
+
+      <section>
+        <h2>Pinterest-style card (scrim + Save button + rounded clip-path)</h2>
+        <div class="pinterest-card">
+          <img
+            id="pinterest-image"
+            class="fixture-image cover"
+            src="./fixture-garment-a.png"
+            alt="Pinterest-style masonry pin"
+          />
+          <div class="pinterest-overlay">
+            <a class="pinterest-link" href="#pin" aria-label="Open pin"></a>
+            <button class="pinterest-save" type="button">Save</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Top-left badge corner fallback</h2>
+        <div class="image-frame">
+          <img
+            id="badged-image"
+            class="fixture-image contain"
+            src="./fixture-garment-b.png"
+            alt="Garment with top-left sale badge"
+          />
+          <span class="badge-overlay">SALE</span>
+        </div>
+      </section>
+    </main>
+
+    <div id="blocking-overlay" hidden>
+      <p>Image controls must not appear above this blocking overlay.</p>
+      <button id="hide-overlay" type="button">Close overlay</button>
+    </div>
+
+    <script>
+      const garmentSources = [
+        "./fixture-garment-a.png",
+        "./fixture-garment-b.png"
+      ]
+      const containImage = document.querySelector("#garment-contain")
+      const coverImage = document.querySelector("#garment-cover")
+      const swapButton = document.querySelector("#swap-sources")
+      let sourceIndex = 0
+      const shadowMarkup = `<style>a,img{display:block;width:420px;height:420px}img{object-fit:contain}</style><a href="#shadow-gallery" aria-label="Shadow garment"><img src="${garmentSources[0]}" alt="Garment inside an open shadow root"></a>`
+      document.querySelector("#shadow-image").attachShadow({ mode: "open" }).innerHTML = shadowMarkup
+      document.querySelector("#image-frame").srcdoc = `<style>body{margin:0}img{width:420px;height:420px;object-fit:contain}</style><img src="${new URL(garmentSources[0], location.href)}" alt="Garment inside a frame">`
+      document.querySelector("#show-overlay").addEventListener("click", () => {
+        document.querySelector("#blocking-overlay").hidden = false
+      })
+      document.querySelector("#hide-overlay").addEventListener("click", () => {
+        document.querySelector("#blocking-overlay").hidden = true
+      })
+      document.querySelector("#add-shadow").addEventListener("click", () => {
+        const host = document.createElement("div")
+        host.className = "image-frame"
+        host.attachShadow({ mode: "open" }).innerHTML = shadowMarkup
+        document.querySelector("main").appendChild(host)
+      })
+
+      swapButton.addEventListener("click", () => {
+        sourceIndex = sourceIndex === 0 ? 1 : 0
+        const source = garmentSources[sourceIndex]
+        containImage.src = source
+        coverImage.srcset = `${source} 1x`
+        swapButton.textContent = `Swap to fixture-garment-${sourceIndex === 0 ? "b" : "a"}.png`
+      })
+    </script>
+  </body>
+</html>

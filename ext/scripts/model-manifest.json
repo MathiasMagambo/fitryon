@@ -1,0 +1,4 @@
+{
+  "source": "models/YOLO26s-seg.onnx",
+  "sha256": "4b8a9ac34046b31bb0eeee04e9bdfbf1c273c12ca209b8d9fe7ec3114d8a2a77"
+}

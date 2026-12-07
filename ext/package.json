@@ -1,0 +1,64 @@
+{
+  "name": "fitryon-extension",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "version": "1.0.0",
+  "displayName": "fitryon",
+  "description": "Detect, copy, and save clothing cutouts locally in your browser.",
+  "author": "fitryon",
+  "scripts": {
+    "model:use": "node scripts/use-model.mjs",
+    "sync:local-assets": "node scripts/sync-local-assets.mjs",
+    "predev": "npm run sync:local-assets",
+    "dev": "plasmo dev --target=chrome-mv3",
+    "prebuild": "npm run sync:local-assets",
+    "build": "plasmo build --target=chrome-mv3",
+    "postbuild": "node scripts/copy-local-assets-to-build.mjs",
+    "prepackage": "npm run sync:local-assets",
+    "package": "npm run build && plasmo package --target=chrome-mv3",
+    "typecheck": "tsc --noEmit",
+    "test:content": "vitest run src/content.test.ts",
+    "test:segmentation": "npm run sync:local-assets && vitest run src/shared/local-segmentation-core.test.ts src/shared/local-segmentation.test.ts src/shared/cutout-history.test.ts src/background.local.test.ts src/offscreen.test.ts src/shared/local-segmentation.model.test.ts",
+    "verify:bundle": "node scripts/verify-local-build.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.27.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.306",
+    "@types/node": "^22.17.0",
+    "@types/react": "^18.2.79",
+    "@types/react-dom": "^18.2.25",
+    "happy-dom": "^20.10.6",
+    "plasmo": "^0.90.5",
+    "typescript": "^5.9.2",
+    "vitest": "4.1.10",
+    "webextension-polyfill-ts": "^0.26.0"
+  },
+  "manifest": {
+    "name": "fitryon",
+    "description": "Detect, copy, and save clothing cutouts locally in your browser.",
+    "version": "1.0.0",
+    "manifest_version": 3,
+    "minimum_chrome_version": "119",
+    "permissions": [
+      "contextMenus",
+      "offscreen",
+      "unlimitedStorage"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "cross_origin_embedder_policy": {
+      "value": "require-corp"
+    },
+    "cross_origin_opener_policy": {
+      "value": "same-origin"
+    },
+    "content_security_policy": {
+      "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+    }
+  }
+}

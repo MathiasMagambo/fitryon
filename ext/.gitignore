@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.plasmo/
+build/
+.env
+public/assets/models/
+public/assets/ort/

@@ -1,0 +1,57 @@
+# fitryon
+
+Chrome extension for extracting transparent clothing cutouts from images and video frames—100% locally in your browser using [ONNX Runtime Web](https://onnxruntime.ai/) (WebGPU with WASM fallback). No backend, no accounts, no uploads.
+
+## Features
+
+- **1-click cutouts** on images and autoplaying videos (pauses & freezes the frame while active)
+- **Multi-garment detection** (`dress`, `top`, `outerwear`, `skirt`, `trousers`, `shorts`) with pixel-accurate hover selection, copy PNG, and download
+- **Local history** saved in IndexedDB via the popup and options gallery
+- **Site-adaptive overlays** and automatic close 2s after scrolling out of view
+
+## Install & Build
+
+Requires Chrome 119+ and Node.js 20+.
+
+```bash
+cd ext
+npm ci
+npm run build
+```
+
+Load `ext/build/chrome-mv3-prod` as an unpacked extension in `chrome://extensions` (Developer mode).
+
+## Checks
+
+```bash
+cd ext
+npm run typecheck
+npm run test:content
+npm run test:segmentation
+npm run verify:bundle
+```
+
+## Swapping the Model
+
+Any compatible YOLO segmentation `.onnx` model (`[1, 4+C+32, 12096]` + `[1, 32, 192, 192]` or end-to-end `[1, 300, 38]`) can be plugged in:
+
+```bash
+# Export from an Ultralytics .pt checkpoint (optional)
+python onnx/export_onnx.py --source path/to/best.pt --output-stem my-model --no-pt
+
+# Point the extension manifest at the new model and update its SHA-256
+cd ext
+npm run model:use -- ../models/my-model.onnx
+npm run build
+```
+
+Training scripts and Colab notebook live in [`training/`](training/). Direct ONNX CLI testing lives in [`onnx/direct_onnx_segmentation.py`](onnx/direct_onnx_segmentation.py).
+
+## Privacy
+
+Everything runs locally on your device. See [PRIVACY.md](PRIVACY.md).
+
+## License & Model Notice
+
+- **Code & scripts:** [GNU AGPL-3.0](LICENSE) (uses [Ultralytics](https://github.com/ultralytics/ultralytics) for training/export).
+- **Bundled weights (`models/YOLO26s-seg.onnx`):** Fine-tuned on [Fashionpedia](https://fashionpedia.github.io/home/) and [DeepFashion2](https://github.com/switchablenorms/DeepFashion2). DeepFashion2 restricts derivative weights to **non-commercial research use**; retrain on a commercially permissive dataset if you need commercial weights.
