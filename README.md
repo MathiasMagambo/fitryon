@@ -4,9 +4,9 @@ Browser extension for extracting transparent clothing cutouts from images and vi
 
 Works on **Chrome, Edge, Brave, Arc, Vivaldi, Opera**, and other Chromium 119+ browsers (Firefox and Safari are not supported yet).
 
-[![Watch fitryon demo](docs/demo-poster.jpg)](https://fitryon.com)
+[![fitryon demo](docs/demo.gif)](https://fitryon.com)
 
-*[Watch demo on fitryon.com](https://fitryon.com) · [Download MP4](https://github.com/MathiasMagambo/fitryon/releases/download/v1.0.0/fitryon-demo.mp4)*
+*[Watch full 1440p60 demo on fitryon.com](https://fitryon.com) · [Download MP4](https://github.com/MathiasMagambo/fitryon/releases/download/v1.0.0/fitryon-demo.mp4)*
 
 ## Install
 
