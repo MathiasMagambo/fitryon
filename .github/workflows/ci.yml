@@ -14,6 +14,9 @@ on:
       - "models/**"
       - ".github/workflows/ci.yml"
 
+permissions:
+  contents: read
+
 jobs:
   extension:
     runs-on: ubuntu-latest
@@ -36,3 +39,47 @@ jobs:
       - run: npm run test:segmentation
       - run: npm run build
       - run: npm run verify:bundle
+
+      - name: Package Chrome extension zip
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p dist/fitryon-chrome
+          cp -R build/chrome-mv3-prod/. dist/fitryon-chrome/
+          (cd dist && zip -r -q fitryon-chrome.zip fitryon-chrome)
+
+      - name: Upload extension artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fitryon-chrome
+          path: ext/dist/fitryon-chrome.zip
+          retention-days: 7
+
+  publish-latest:
+    needs: extension
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: fitryon-release-latest
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: fitryon-chrome
+
+      - name: Refresh latest GitHub release zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="$(gh release view --json tagName -q .tagName 2>/dev/null || true)"
+          if [ -n "$TAG" ]; then
+            gh release upload "$TAG" fitryon-chrome.zip --clobber
+          else
+            gh release create v1.0.0 fitryon-chrome.zip \
+              --title "fitryon v1.0.0" \
+              --generate-notes
+          fi
